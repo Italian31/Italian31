@@ -1,0 +1,24 @@
+name: GitHub Profile Summary Cards
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # once a day at 03:17 UTC
+  workflow_dispatch:        # lets you run it manually from the Actions tab
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write       # allows the action to commit the generated SVGs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          BRANCH_NAME: "main"
+          UTC_OFFSET: 1           # Amsterdam (CET)
+          THEME: "github_dark"    # only build this theme
+          AUTO_PUSH: true
